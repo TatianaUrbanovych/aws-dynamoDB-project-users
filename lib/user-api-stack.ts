@@ -6,9 +6,14 @@ import path from 'path'
 import * as apigateway from 'aws-cdk-lib/aws-apigatewayv2'
 import * as apigateway_integrations from 'aws-cdk-lib/aws-apigatewayv2-integrations'
 // import * as sqs from 'aws-cdk-lib/aws-sqs';
+import { DynamoDBStack } from './dynamoDB-stack'
+
+interface UserApiStackProps extends cdk.StackProps {
+  dynamoDBStack: DynamoDBStack
+}
 
 export class UserApiStack extends cdk.Stack {
-  constructor(scope: Construct, id: string, props?: cdk.StackProps) {
+  constructor(scope: Construct, id: string, props?: UserApiStackProps) {
     super(scope, id, props)
 
     // Create a single Lambda function for all operations
@@ -17,7 +22,15 @@ export class UserApiStack extends cdk.Stack {
       entry: path.join(__dirname, '../src/lambda/handler.ts'),
       handler: 'handler',
       functionName: `${this.stackName}-user-handler`,
+      environment: {
+        TABLE_NAME: props?.dynamoDBStack.usersTable.tableName || '',
+      },
+      currentVersionOptions: {
+        removalPolicy: cdk.RemovalPolicy.DESTROY,
+      },
     })
+
+    props?.dynamoDBStack.usersTable.grantReadWriteData(userHandler)
 
     const httpApi = new apigateway.HttpApi(this, 'UserApi', {
       apiName: 'User API',

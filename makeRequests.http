@@ -1,6 +1,6 @@
 
 
-@URL = https://5g5nfth0pf.execute-api.eu-north-1.amazonaws.com/
+@URL = https://o6hm0z3zig.execute-api.eu-west-1.amazonaws.com/
 
 
 ### Get all users
@@ -11,19 +11,20 @@ POST {{URL}}/users
 Content-Type: application/json
 
 {
-    "name": "coding addict"
+    "name": "Tatiana",
+    "email": "test@user.com"
 }
 
 ### Get a user
 GET {{URL}}/users/1
 
 ### Update a user
-PUT {{URL}}/users/1
+PUT {{URL}}/users/058157c4-22a9-487e-89d1-1f96602ecacc
 Content-Type: application/json
 
 {
-    "name": "coding addict",
-    "email": "coding@addict.com"
+    "name": "Tatiana",
+    "email": "test@user.com"
 }
 
 ### Delete a user
