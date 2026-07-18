@@ -5,7 +5,6 @@ import { Construct } from 'constructs'
 import path from 'path'
 import * as apigateway from 'aws-cdk-lib/aws-apigatewayv2'
 import * as apigateway_integrations from 'aws-cdk-lib/aws-apigatewayv2-integrations'
-// import * as sqs from 'aws-cdk-lib/aws-sqs';
 import { DynamoDBStack } from './dynamoDB-stack'
 
 interface UserApiStackProps extends cdk.StackProps {
@@ -13,7 +12,7 @@ interface UserApiStackProps extends cdk.StackProps {
 }
 
 export class UserApiStack extends cdk.Stack {
-  constructor(scope: Construct, id: string, props?: UserApiStackProps) {
+  constructor(scope: Construct, id: string, props: UserApiStackProps) {
     super(scope, id, props)
 
     // Create a single Lambda function for all operations

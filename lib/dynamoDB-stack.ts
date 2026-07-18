@@ -10,7 +10,7 @@ export class DynamoDBStack extends cdk.Stack {
       partitionKey: { name: 'id', type: dynamodb.AttributeType.STRING },
       billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
       removalPolicy: cdk.RemovalPolicy.DESTROY,
-      tableName: 'UsersTable',
+      tableName: `${this.stackName}-users-table`,
     })
   }
 }
